@@ -7,6 +7,7 @@ import Dropzone from "@/components/Dropzone";
 import { ActionButton, ErrorNote, Field, FileBar, InfoNote, Progress, ResultPanel, SecondaryButton, inputClass } from "@/components/ui/kit";
 import { formatBytes } from "@/lib/download";
 import { nextId } from "@/lib/id";
+import { useOfflineWarmup } from "@/lib/warmup";
 import type { PlacedImage, PlacedText } from "@/lib/placements";
 import { canvasToSignature, imageFileToCanvas, removeLightBackground, renderTypedSignature, trimCanvas, type SignatureImage } from "@/lib/signature";
 import ColorPicker from "./stamp/ColorPicker";
@@ -44,6 +45,12 @@ function formatDate(d: Date, f: string) {
 type Mode = "draw" | "type" | "upload";
 
 export default function SignPdfClient() {
+  // Also fetch the 3 signature fonts, so a typed signature works offline.
+  useOfflineWarmup(() => [
+    import("@/lib/pdf-stamp"),
+    import("@/lib/pdf-edit"),
+    ...scripts.map((s) => document.fonts.load(`48px ${s.family}`)),
+  ]);
   const ed = usePlacementEditor();
   const fonts = useStandardFonts();
   const [marks, setMarks] = useState<Record<string, SignatureImage>>({});

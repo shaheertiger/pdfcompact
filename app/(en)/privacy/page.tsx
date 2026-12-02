@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description: `${siteName}'s privacy policy: files are processed in your browser and never uploaded. Cookie-free analytics only. What we collect and why.`,
   alternates: { canonical: "/privacy" },
+  // Recovery plan: not in indexedStaticPaths (lib/registry.ts), so noindex, follow.
+  robots: { index: false, follow: true },
 };
 
 const UPDATED = "November 12, 2026";

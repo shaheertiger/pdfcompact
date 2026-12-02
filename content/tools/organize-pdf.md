@@ -1,28 +1,28 @@
 ---
 title: "Rearrange PDF Pages Free — Reorder & Organize PDF, No Upload"
 description: "Reorder PDF pages by dragging thumbnails: move, swap, reverse, rotate or delete pages and add blank pages, then save one PDF. Free, in your browser, no upload."
-h1: "Rearrange or Reorder PDF Pages — Free PDF Organizer, No Upload"
+h1: "Rearrange PDF Pages Free (No Upload)"
 lead: "Drop a PDF, then drag, turn or remove pages on the grid and save the new version."
 answerFirst: true
-answer: "To reorder PDF pages in 3 steps: drop the PDF below, drag each page thumbnail to its new spot (on a phone, drag the grip or tap the arrows), then press Save PDF. The same grid swaps, reverses, rotates and deletes pages. Pages are copied without re-compressing, and the file never leaves your browser. Free, no sign-up."
+answer: "Rearrange PDF pages free right here: drop the PDF below, drag the page thumbnails into the new order (on a phone, drag the grip or tap the arrows) and press Save PDF. Your file never leaves your device, there's no sign-up and no file-size or daily cap, and it works offline once the page has loaded."
 keywords: ["rearrange pdf pages", "reorder pdf pages", "organize pdf", "free pdf organizer", "swap pdf pages", "move pages in pdf", "reverse pdf page order"]
-updated: 2026-11-25
+updated: 2026-12-02
 related: [rotate-pdf, delete-pdf-pages, merge-pdf, extract-pdf-pages]
 faq:
+  - q: "How do I reorder PDF pages free?"
+    a: "Drop the PDF on the box above, drag each page thumbnail to its new spot and press Save PDF. It's free with no account, watermark or daily cap, and pages are copied as they are, so text stays selectable and images keep their quality."
+  - q: "Can I rearrange PDF pages free on an iPhone or Android phone?"
+    a: "Yes. Open this page in Safari or Chrome, press the grip in a page's top-left corner and drag, or tap the left and right arrows under the page. Dragging elsewhere on the grid scrolls the page as usual."
+  - q: "Is this a free PDF page organizer with no sign-up?"
+    a: "Yes. There's no account to create and nothing to install. The same grid moves, swaps, reverses, rotates and deletes pages and adds blank pages or pages from another PDF, all for free."
+  - q: "How do I organize PDF free without uploading it?"
+    a: "Use this page: the PDF is read and saved by your own browser, so it is never uploaded or stored on a server. Once the page has loaded you can switch off Wi-Fi and it keeps working."
   - q: "How do I swap two pages in a PDF?"
     a: "Drag the later page onto the earlier page's spot, then drag the earlier page (now one place further on) to where the later one was. Two drags swap any two pages; the numbers under each page confirm the new order before you save."
-  - q: "How do I move one page to the front or the end?"
-    a: "Drag it to the first or last spot on the grid. On long files the grid scrolls by itself when you hold the page near the top or bottom of the screen. With the arrows, each tap moves the page one place."
   - q: "How do I reverse the page order of a PDF?"
     a: "Press Reverse order above the grid. The last page becomes the first in one click, and you can still move single pages afterwards. It's handy for scans that came out back to front."
-  - q: "How do I rearrange PDF pages on an iPhone or Android phone?"
-    a: "Open this page in Safari or Chrome, press the grip in a page's top-left corner and drag, or tap the left and right arrows under the page. Dragging elsewhere on the grid scrolls the page as usual."
-  - q: "Is this PDF organizer really free and private?"
-    a: "Yes. There's no account, watermark or daily cap, and the PDF is read and saved in your browser, so it is never uploaded or stored on a server. It keeps working offline once the page has loaded."
   - q: "Can I combine and reorder pages from two PDFs?"
     a: "Yes. Press Add another PDF and its pages appear at the end of the grid, where you can move them anywhere. To join whole files without rearranging, [Merge PDF](/merge-pdf) is quicker."
-  - q: "Does rotating or moving a page reduce its quality?"
-    a: "No. Pages are copied as they are and rotation only changes the page's orientation setting, so text stays selectable and images keep their resolution."
   - q: "Are bookmarks and form fields kept?"
     a: "Bookmarks are dropped and fillable fields may stop working. Page content, text, images and links inside a page are kept."
 limits:

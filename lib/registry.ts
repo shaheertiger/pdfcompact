@@ -133,3 +133,50 @@ export const registry: ToolEntry[] = [
 
 /** Legacy tool URLs whose old in-page tool no longer exists (none yet). */
 export const retiredPaths: string[] = [];
+
+/*
+ * Indexing (recovery plan, 2026-12-02: see docs/recovery.md).
+ *
+ * Only pages with real search demand are indexed and listed in the sitemap.
+ * Every other page stays live and working, linked from the menus, but sends
+ * `noindex, follow`. Pages come back a few at a time, by moving a slug into
+ * `indexedTools`, only when docs/recovery.md says the kept pages have recovered.
+ */
+
+/** The 4 main tools: linked above the fold on the homepage and from every kept page. */
+export const featuredTools = ["organize-pdf", "compress-pdf", "crop-pdf", "sign-pdf"];
+
+/** Tool pages that are indexed and in the sitemap (25+ Search Console impressions, Sep–Nov 2026). */
+export const indexedTools = [
+  ...featuredTools,
+  "pdf-to-text",
+  "extract-pdf-pages",
+  "black-and-white-pdf",
+  "markdown-to-pdf",
+  "heic-to-pdf",
+  "ipynb-to-pdf",
+  "pdf-to-pdfa",
+];
+
+/** Non-tool pages that are indexed and in the sitemap. Everything else (incl. all /es pages) is noindex. */
+export const indexedStaticPaths = ["/", "/about"];
+
+export const isIndexedTool = (slug: string): boolean => indexedTools.includes(slug);
+
+/** Spanish pages are noindexed for now, so no page carries hreflang to them. */
+export const spanishIndexed = false;
+
+/**
+ * Tool freeze: no new tools until this date. scripts/check-content.mjs fails
+ * the build if the registry gains a slug that isn't in `frozenToolSlugs`.
+ */
+export const toolFreezeUntil = "2027-02-15";
+export const frozenToolSlugs = [
+  "merge-pdf", "split-pdf", "organize-pdf", "delete-pdf-pages", "extract-pdf-pages", "rotate-pdf",
+  "split-pdf-by-size", "split-pdf-in-half", "crop-pdf", "compress-pdf", "flatten-pdf", "compare-pdf",
+  "black-and-white-pdf", "pdf-to-pdfa", "pdf-to-word", "pdf-to-text", "pdf-to-jpg", "pdf-to-png",
+  "pdf-to-excel", "extract-images", "jpg-to-pdf", "word-to-pdf", "excel-to-pdf", "ipynb-to-pdf",
+  "markdown-to-pdf", "heic-to-pdf", "epub-to-pdf", "edit-pdf", "sign-pdf", "add-page-numbers",
+  "watermark-pdf", "add-image-to-pdf", "remove-pdf-metadata", "protect-pdf", "ocr-pdf", "scan-to-pdf",
+  "compress-image", "resize-image", "edit-text-in-image", "heic-to-jpg",
+];

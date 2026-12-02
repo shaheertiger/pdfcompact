@@ -1,20 +1,21 @@
 ---
 title: "Compress PDF Free — Up to 90% Smaller, No Upload"
 description: "Shrink PDFs in your browser: 3 levels, a target size from 200 KB to 2 MB, grayscale and batch ZIP. See the new size before you download. Nothing is uploaded."
-h1: "Compress PDF — Make a PDF Smaller for Email and Uploads"
+h1: "Compress PDF Free (No Upload)"
 lead: "Drop one or more PDFs, pick a level or a target size, check the new size, download."
-answer: "To compress a PDF, add it, keep Recommended and press Compress. In our tests, photo-heavy PDFs shrank by 90–96%, JPEG scans by 32% (72% on Strong) and text-only files by just 4–7%, because text is already compact. For a hard limit, choose a target such as 1 MB or 500 KB. It all runs in your browser; nothing is uploaded."
+answerFirst: true
+answer: "Compress a PDF free right here: add it, keep Recommended and press Compress, or pick a target such as 1 MB. In our tests photo-heavy PDFs shrank 90–96% and text-only files 4–7%. Your file never leaves your device, there's no sign-up and no file-size or daily cap, and it works offline once the page has loaded."
 keywords: ["compress pdf", "reduce pdf size", "compress pdf to 1mb", "compress pdf to 200kb", "make pdf smaller", "pdf compressor free", "shrink pdf for email"]
-updated: 2026-11-25
+updated: 2026-12-02
 related: [split-pdf-by-size, merge-pdf, ocr-pdf, compress-image]
 faq:
-  - q: "Is it safe to compress a PDF here?"
-    a: "Yes. Compression runs entirely in your browser, so the file never leaves your device and nothing is stored on a server. Once the page has loaded you can go offline and it still works."
+  - q: "How do I compress a PDF free without uploading it?"
+    a: "Use this page. Compression runs entirely in your browser, so the file never leaves your device and nothing is stored on a server. Once the page has loaded you can go offline and it still works."
   - q: "Does compressing a PDF reduce its quality?"
     a: "Only the images change; text, fonts and vector drawings are never touched. Light keeps photos at 200 DPI and is hard to tell apart on screen, Recommended (150 DPI) looks the same on a phone or laptop, and Strong (100 DPI) makes photos visibly softer."
   - q: "Why did my PDF barely get smaller?"
     a: "Because there was little to compress. Text-only PDFs shrank by only 4–7% in our tests, and files whose images are already small JPEGs have little left to give. If nothing was gained, the tool hands back your original and says it's already optimized."
-  - q: "Can I compress a PDF to under 1 MB or 200 KB?"
+  - q: "Can I compress a PDF to 1 MB or 200 KB free?"
     a: "Usually, if the size comes from photos or scans. Choose Compress to a specific size and pick 1 MB, 500 KB or 200 KB. Our 4 MB brochure reached 195 KB and a 5-page scan reached 175 KB; a long text-only report may not get that small."
   - q: "Will the text still be searchable and selectable?"
     a: "Yes. Compression leaves the text layer alone, so search, copy and screen readers keep working, including on scans you've made searchable with OCR. The only exception is the optional Rasterize pages step, which turns pages into pictures and warns you first."
@@ -22,7 +23,7 @@ faq:
     a: "Yes. Add as many files as you like; each gets its own result, before-and-after size and download button, and you can save them all at once with Download all as ZIP."
   - q: "Can I compress a password-protected PDF?"
     a: "Yes, if it opens without a password. Files that only restrict printing or editing (common for bank statements) are compressed, and the saved copy no longer carries that restriction. Files that need a password to open must be unlocked first."
-  - q: "Is there a maximum file size?"
+  - q: "Is there a file size limit to compress a PDF free?"
     a: "There's no fixed cap, but your device's memory sets a practical one. A 12 MB, 24-page photo PDF compressed in under a second on a desktop; on a phone, files above roughly 100 MB can make the browser tab run out of memory."
 limits:
   - label: Price

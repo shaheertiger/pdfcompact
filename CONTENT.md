@@ -7,7 +7,7 @@ The template (`components/ToolPage.tsx`) renders it in this order, the tool alwa
 |---|---|---|---|
 | 1 | Title | `title` | ≤ 62 chars, `Tool Free — measurable promise` (a number or "No Upload"/"No Sign-Up") |
 | 2 | Meta description | `description` | 110–160 chars, a feature list, only what's true |
-| 3 | H1 | `h1` | `Tool — job`, ≤ 70 chars |
+| 3 | H1 | `h1` | `Tool — job`, or the main query as searched with `(No Upload)` ("Rearrange PDF Pages Free (No Upload)"), ≤ 70 chars |
 | 4 | Lead | `lead` | one line, ≤ 120 chars: what to do |
 | 5 | The tool | `components/tools/<Name>Client.tsx` | above the fold on mobile |
 | 6 | Quick answer | `answer` | 40–70 words, the direct answer with numbers. `answerFirst: true` shows it right under the H1 (in place of the lead) for pages rewritten around a Search Console query |
@@ -34,6 +34,8 @@ Length: main tools 800–1,500 words (compress: 1,500–2,200); small tools 500�
   English words in Spanish headings.
 
 ## Adding a tool
+
+No new tools until 2027-02-15 (the build enforces it; see the README).
 
 1. Add an entry to `lib/registry.ts` (it has to pass the gate: works on 10 real files, has search demand,
    is a different job from every existing page).

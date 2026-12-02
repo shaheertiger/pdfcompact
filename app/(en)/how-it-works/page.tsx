@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   description:
     "PDFCompact processes files in your browser with JavaScript and WebAssembly. Here's what runs where, what we can and can't see, and how to check it yourself.",
   alternates: { canonical: "/how-it-works" },
+  // Recovery plan: not in indexedStaticPaths (lib/registry.ts), so noindex, follow.
+  robots: { index: false, follow: true },
 };
 
 export default function HowItWorks() {

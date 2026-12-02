@@ -1,26 +1,26 @@
 ---
 title: "Sign PDF Free — Draw, Type or Upload a Signature, No Upload"
 description: "Sign a PDF online free: draw, type or upload your signature, drag it onto the line, add the date or initials on every page. Runs in your browser, no upload."
-h1: "Sign PDF Online Free — Add an Electronic Signature to a PDF"
+h1: "Sign PDF Free (No Upload)"
 lead: "Drop a PDF, draw or type your signature, drag it onto the line, download the signed copy."
 answerFirst: true
-answer: "To sign a PDF, drop the file, then draw your signature with a finger or mouse, type your name in one of three script styles, or upload a photo of your signature with the paper background removed. Drag it onto the signature line, resize it, add today's date if needed, and download. It runs in your browser. This is a visual signature, not a certificate-based digital signature."
+answer: "Sign a PDF free right here: drop the file, draw, type or upload your signature, drag it onto the line, add the date if needed and download. Your PDF and signature never leave your device, there's no sign-up and no file-size or daily cap, and it works offline once the page has loaded. It's a visual signature, not a certificate-based digital one."
 keywords: ["sign pdf", "sign pdf online free", "add signature to pdf", "electronic signature pdf", "sign pdf on iphone"]
-updated: 2026-11-25
+updated: 2026-12-02
 related: [edit-pdf, add-image-to-pdf, protect-pdf, flatten-pdf]
 faq:
   - q: "Is a signature added this way legally binding?"
     a: "Often, but it depends on the country and the document. In the US, the ESIGN Act and state UETA laws generally give electronic signatures the same effect as handwritten ones, with exceptions such as wills. Check with the person asking for your signature if you're unsure; this isn't legal advice."
   - q: "Is this a digital signature?"
     a: "No. It places an image of your signature on the page. A certificate-based digital signature (as made with Adobe Sign, DocuSign or India's Aadhaar eSign) also locks the file and proves who signed it. Use one of those when the recipient asks for it."
-  - q: "Can I sign a PDF on my iPhone or Android phone?"
+  - q: "Can I sign a PDF free on my iPhone or Android phone?"
     a: "Yes. Open this page in Safari or Chrome, draw with your finger in the box, then drag the signature onto the page with one finger and resize it with the red corner dot."
-  - q: "How do I add initials to every page?"
-    a: "Create a second signature with your initials, place it, select it and choose Every page. It lands in the same spot on each page."
+  - q: "How do I add a signature to a PDF free, on every page?"
+    a: "Place your signature (or a second one with your initials), select it and choose Every page. It lands in the same spot on each page."
   - q: "Can I add the date next to my signature?"
     a: "Yes. Pick a date format (12 Nov 2026, US, UK/India or ISO) and press Add date. The date is real text you can edit and move."
-  - q: "Is my signature saved anywhere?"
-    a: "No. Your signature exists only in this browser tab and in the PDF you download. Nothing is uploaded, and it's gone when you close the page."
+  - q: "Can I sign a PDF online free without uploading it?"
+    a: "Yes, here. Your PDF and signature are never uploaded: the signature exists only in this browser tab and in the PDF you download, and it's gone when you close the page."
   - q: "Can someone copy my signature from the PDF?"
     a: "Yes, as with any signed paper that gets scanned. Send signed files only to people who need them, and add a password with Protect PDF for sensitive documents."
   - q: "Will form fields in my PDF still work?"

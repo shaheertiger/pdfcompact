@@ -7,7 +7,9 @@ import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const { registry } = await import(join(root, "lib", "registry.ts"));
+const { registry, indexedTools, featuredTools, frozenToolSlugs, toolFreezeUntil } = await import(
+  join(root, "lib", "registry.ts")
+);
 const contentDir = join(root, "content", "tools");
 const clientsIndex = readFileSync(join(root, "components", "tools", "index.tsx"), "utf8");
 
@@ -101,7 +103,8 @@ for (const { tool, locale, fileSlug, dir } of pages) {
 
   // 3–4. H1 and lead.
   const h1 = String(fm.h1 ?? "");
-  if (!h1 || !/—/.test(h1)) fail(slug, `h1 must be "Tool — job": "${h1}"`);
+  // "Tool — job", or the main query as it's searched: "Rearrange PDF Pages Free (No Upload)".
+  if (!h1 || !(/—/.test(h1) || /\(No Upload\)$/.test(h1))) fail(slug, `h1 must be "Tool — job" or "Query (No Upload)": "${h1}"`);
   if (h1.length > 70) fail(slug, `h1 is ${h1.length} chars (max 70)`);
   if (!fm.lead || String(fm.lead).length > 120) fail(slug, "lead missing or over 120 chars");
 
@@ -178,6 +181,28 @@ for (const { tool, locale, fileSlug, dir } of pages) {
   const updated = fm.updated instanceof Date ? fm.updated.toISOString().slice(0, 10) : String(fm.updated ?? "");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(updated)) fail(slug, "updated must be YYYY-MM-DD");
   else if (updated > today) fail(slug, `updated ${updated} is in the future`);
+}
+
+// Tool freeze (recovery plan, docs/recovery.md): no new tools until toolFreezeUntil.
+if (today < toolFreezeUntil) {
+  for (const t of registry) {
+    if (!frozenToolSlugs.includes(t.slug)) {
+      errors.push(`${t.slug}: new tool added during the tool freeze (no new tools until ${toolFreezeUntil}; see README)`);
+    }
+  }
+}
+
+// Indexing lists must name real tools; the featured 4 must be indexed.
+for (const s of indexedTools) if (!SLUGS.has(s)) errors.push(`indexedTools: "${s}" is not a registry slug`);
+for (const s of featuredTools) if (!indexedTools.includes(s)) errors.push(`featuredTools: "${s}" must also be in indexedTools`);
+// Redirects are one hop: a legacy URL can't be a live tool URL or another tool's legacy URL.
+const legacySeen = new Map();
+for (const t of registry) {
+  for (const l of t.legacy ?? []) {
+    if (SLUGS.has(l.replace(/^\//, ""))) errors.push(`${t.slug}: legacy URL ${l} is also a live tool URL`);
+    if (legacySeen.has(l)) errors.push(`${t.slug}: legacy URL ${l} also redirects to ${legacySeen.get(l)}`);
+    legacySeen.set(l, t.slug);
+  }
 }
 
 for (const f of readdirSync(contentDir)) {

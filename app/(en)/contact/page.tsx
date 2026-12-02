@@ -5,6 +5,8 @@ export const metadata: Metadata = {
   title: "Contact",
   description: `Questions, feedback, or a tool request for ${siteName}? Get in touch with our team by email — we'd love to hear from you.`,
   alternates: { canonical: "/contact" },
+  // Recovery plan: not in indexedStaticPaths (lib/registry.ts), so noindex, follow.
+  robots: { index: false, follow: true },
 };
 
 export default function ContactPage() {

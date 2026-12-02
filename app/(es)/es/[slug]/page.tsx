@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ToolPage, { toolAlternates } from "@/components/ToolPage";
-import { registry } from "@/lib/registry";
+import { registry, spanishIndexed } from "@/lib/registry";
 import { getToolContent } from "@/lib/content";
 import { siteName } from "@/lib/site";
 
@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/es/[slug]">): Pro
     description: c.description,
     keywords: c.keywords,
     alternates: toolAlternates(tool, "es"),
+    robots: { index: spanishIndexed, follow: true },
     openGraph: { type: "website", url: `/es/${slug}`, title: c.title, description: c.description, siteName, locale: "es_ES" },
     twitter: { card: "summary_large_image", title: c.title, description: c.description },
   };

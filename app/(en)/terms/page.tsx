@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   title: "Terms of Service",
   description: `The terms of service for using ${siteName}'s free, browser-based PDF tools.`,
   alternates: { canonical: "/terms" },
+  // Recovery plan: not in indexedStaticPaths (lib/registry.ts), so noindex, follow.
+  robots: { index: false, follow: true },
 };
 
 export default function TermsPage() {
