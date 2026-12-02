@@ -39,9 +39,10 @@ const nextConfig: NextConfig = {
         destination: "https://pdfcompact.com/:path*",
         permanent: true,
       },
-      // Old /tools/* URLs and spelling variants → one URL per intent (308).
+      // Old /tools/* URLs and spelling variants → one URL per intent, one hop, 301
+      // (e.g. /tools/rearrange → /organize-pdf, /tools/extract → /extract-pdf-pages).
       ...registry.flatMap((t) =>
-        (t.legacy ?? []).map((source) => ({ source, destination: `/${t.slug}`, permanent: true }))
+        (t.legacy ?? []).map((source) => ({ source, destination: `/${t.slug}`, statusCode: 301 as const }))
       ),
       { source: "/tools", destination: "/#tools", permanent: true },
     ];

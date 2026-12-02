@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/kit";
 import { PdfOpenError } from "@/lib/pdf-edit";
 import { baseName, isPdf, pdfBlob } from "@/lib/download";
+import { useOfflineWarmup } from "@/lib/warmup";
 import { openPdf, renderPageToCanvas, type PdfDoc } from "@/lib/pdfjs";
 import { PT_PER_IN, PT_PER_MM, pagesInScope, type Margins, type Scope } from "@/lib/crop";
 
@@ -34,6 +35,7 @@ const SCOPES: { value: Scope; label: string }[] = [
 ];
 
 export default function CropPdfClient() {
+  useOfflineWarmup(() => [import("@/lib/crop"), import("@/lib/pdf-edit")]);
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [page, setPage] = useState(1);
   const [size, setSize] = useState<{ w: number; h: number }>({ w: 595, h: 842 });

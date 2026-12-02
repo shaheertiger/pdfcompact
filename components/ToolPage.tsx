@@ -5,7 +5,8 @@ import JsonLd from "@/components/JsonLd";
 import AdSlot from "@/components/AdSlot";
 import { toolClients } from "@/components/tools";
 import { LocaleProvider, type Locale } from "@/lib/i18n";
-import { registry, groups, type ToolEntry } from "@/lib/registry";
+import { registry, groups, featuredTools, isIndexedTool, spanishIndexed, type ToolEntry } from "@/lib/registry";
+import { comparisonRows, comparisonChecked, sources } from "@/lib/comparison";
 import { getToolContent, getRelated, renderInline, stripMarkdown } from "@/lib/content";
 import { siteUrl, organizationJsonLd, organizationId } from "@/lib/site";
 
@@ -15,7 +16,8 @@ export function toolPath(tool: ToolEntry, locale: Locale = "en"): string {
 
 /** hreflang alternates for a tool that has a Spanish page. */
 export function toolAlternates(tool: ToolEntry, locale: Locale) {
-  if (!tool.es) return { canonical: toolPath(tool, locale) };
+  // hreflang only while both language versions are indexed.
+  if (!tool.es || !spanishIndexed || !isIndexedTool(tool.slug)) return { canonical: toolPath(tool, locale) };
   return {
     canonical: toolPath(tool, locale),
     languages: { en: toolPath(tool, "en"), es: toolPath(tool, "es"), "x-default": toolPath(tool, "en") },
@@ -79,6 +81,12 @@ export default function ToolPage({ tool, locale = "en" }: { tool: ToolEntry; loc
       : getRelated(c).map((t) => ({ ...t, href: `/${t.slug}` }));
   const Client = toolClients[slug];
   const url = `${siteUrl}${path}`;
+  const comparison = locale === "en" ? comparisonRows(slug) : null;
+  // Every indexed English page links to the main tools (the recovery plan's kept pages).
+  const mainTools =
+    locale === "en" && isIndexedTool(slug)
+      ? featuredTools.filter((s) => s !== slug).map((s) => registry.find((t) => t.slug === s)!)
+      : [];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -179,6 +187,18 @@ export default function ToolPage({ tool, locale = "en" }: { tool: ToolEntry; loc
         </LocaleProvider>
       </section>
 
+      {mainTools.length > 0 && (
+        <nav aria-label="Main tools" className="mt-3 text-sm text-center text-zinc-600 dark:text-zinc-400">
+          More free tools, also with no upload:{" "}
+          {mainTools.map((t, i) => (
+            <span key={t.slug}>
+              {i > 0 && " · "}
+              <Link href={`/${t.slug}`} className="font-medium text-red-600 hover:underline">{t.name}</Link>
+            </span>
+          ))}
+        </nav>
+      )}
+
       <div className="mt-10 sm:mt-14 grid gap-10 lg:grid-cols-[1fr_15rem] lg:gap-12">
         <div className="min-w-0">
           {!c.answerFirst && (
@@ -205,6 +225,42 @@ export default function ToolPage({ tool, locale = "en" }: { tool: ToolEntry; loc
               </table>
             </div>
           </section>
+
+          {comparison && (
+            <section aria-labelledby="compare" className="mt-10">
+              <h2 id="compare" className="text-xl font-semibold mb-3">{name} here vs upload-based tools</h2>
+              <div className="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th></th><th>PDFCompact</th><th>iLovePDF (free)</th><th>Smallpdf (free)</th></tr>
+                  </thead>
+                  <tbody>
+                    {comparison.map((r) => (
+                      <tr key={r.label}>
+                        <th scope="row">{r.label}</th>
+                        <td>{r.us}</td>
+                        {[r.ilovepdf, r.smallpdf].map((cell, i) => (
+                          <td key={i}>
+                            {cell.text}
+                            {cell.source && (
+                              <>
+                                {" "}
+                                (<a href={sources[cell.source]} rel="nofollow noopener" target="_blank" className="underline">source</a>)
+                              </>
+                            )}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-2 text-xs text-zinc-500">
+                Competitor facts are quoted from each company&apos;s own pricing or help page, checked {comparisonChecked}.
+                Plans change; follow the source links for today&apos;s terms.
+              </p>
+            </section>
+          )}
 
           <section aria-labelledby="how-to" className="mt-10">
             <h2 id="how-to" className="text-xl sm:text-2xl font-semibold mb-4">{c.howto.question}</h2>

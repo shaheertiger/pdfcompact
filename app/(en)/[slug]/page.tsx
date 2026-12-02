@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ToolPage, { toolAlternates } from "@/components/ToolPage";
-import { registry } from "@/lib/registry";
+import { registry, isIndexedTool } from "@/lib/registry";
 import { getToolContent } from "@/lib/content";
 import { siteName } from "@/lib/site";
 
@@ -22,6 +22,8 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
     description: c.description,
     keywords: c.keywords,
     alternates: toolAlternates(tool, "en"),
+    // Recovery plan: only tools with search demand are indexed (lib/registry.ts → indexedTools).
+    robots: { index: isIndexedTool(slug), follow: true },
     openGraph: { type: "website", url: `/${slug}`, title: c.title, description: c.description, siteName, locale: "en_US" },
     twitter: { card: "summary_large_image", title: c.title, description: c.description },
   };

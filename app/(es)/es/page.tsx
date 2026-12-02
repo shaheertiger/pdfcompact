@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ToolIcon from "@/components/ToolIcon";
-import { registry } from "@/lib/registry";
+import { registry, spanishIndexed } from "@/lib/registry";
 
 export const metadata: Metadata = {
   title: { absolute: "Herramientas PDF gratis — Comprimir, unir y dividir sin subir archivos" },
   description:
     "Comprime, une, divide y convierte PDF a Excel gratis en tu navegador. Sin subir archivos, sin registro y sin marca de agua.",
-  alternates: { canonical: "/es", languages: { en: "/", es: "/es", "x-default": "/" } },
+  alternates: spanishIndexed
+    ? { canonical: "/es", languages: { en: "/", es: "/es", "x-default": "/" } }
+    : { canonical: "/es" },
+  robots: { index: spanishIndexed, follow: true },
 };
 
 const blurbs: Record<string, string> = {

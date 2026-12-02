@@ -7,6 +7,7 @@ import Dropzone from "@/components/Dropzone";
 import { ActionButton, ErrorNote, FileBar, InfoNote, Progress, ResultPanel, SecondaryButton, type ResultFile } from "@/components/ui/kit";
 import { baseName, formatBytes, isPdf, pdfBlob } from "@/lib/download";
 import { nextId } from "@/lib/id";
+import { useOfflineWarmup } from "@/lib/warmup";
 import {
   PageThumb,
   PdfLoadError,
@@ -33,6 +34,7 @@ type Item = {
 const norm = (deg: number) => ((deg % 360) + 360) % 360;
 
 export default function OrganizeClient() {
+  useOfflineWarmup();
   const [sources, setSources] = useState<Source[]>([]);
   const [items, setItems] = useState<Item[]>([]);
   const [loading, setLoading] = useState(false);

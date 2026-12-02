@@ -111,3 +111,20 @@ table.limits th {
   .article code { background: rgb(39 39 42); }
   .article blockquote { color: rgb(161 161 170); }
 }
+
+/* Homepage hub: short class names keep the HTML (and its RSC copy) small. */
+.hub-card {
+  display: flex; flex-direction: column; gap: 0.25rem; height: 100%;
+  border-radius: 0.75rem; border: 1px solid rgb(0 0 0 / 0.1); padding: 0.75rem;
+  background: white; font-size: 0.875rem; transition: border-color .15s, box-shadow .15s;
+}
+.hub-card:hover { border-color: rgb(248 113 113); box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+@media (min-width: 640px) { .hub-card { padding: 1rem; font-size: 1rem; } }
+.hub-list { display: grid; gap: 0.375rem; font-size: 0.875rem; }
+.hub-list a { font-weight: 600; }
+.hub-list a:hover { color: rgb(220 38 38); text-decoration: underline; }
+.hub-list span { color: rgb(82 82 91); }
+@media (prefers-color-scheme: dark) {
+  .hub-card { background: rgb(24 24 27); border-color: rgb(255 255 255 / 0.1); }
+  .hub-list span { color: rgb(161 161 170); }
+}

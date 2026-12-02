@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/kit";
 import { baseName, downloadBlob, formatBytes, isPdf, pdfBlob, zipFiles } from "@/lib/download";
 import { nextId } from "@/lib/id";
+import { useOfflineWarmup } from "@/lib/warmup";
 import { useStrings } from "@/lib/i18n";
 import type { Level, PdfCompressor, ProgressFn, RunStats, Stage } from "@/lib/compress";
 
@@ -176,6 +177,7 @@ const PRESETS: { value: Preset; label: string }[] = [
 
 
 export default function CompressPdfClient() {
+  useOfflineWarmup(() => [import("@/lib/compress"), import("jszip")]);
   const t = useStrings(strings);
   const outName = (file: File) => `${baseName(file.name)}-${t.suffix}.pdf`;
   const [items, setItems] = useState<Item[]>([]);

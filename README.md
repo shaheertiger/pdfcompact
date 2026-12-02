@@ -18,9 +18,25 @@ A project of [PDF Canada](https://pdfcanada.ca/). Live at [pdfcompact.com](https
 Navigation, the homepage hub, the sitemap (with hreflang), `llms.txt` and the 308 redirects from old URLs are all
 generated from the registry. See **[CONTENT.md](CONTENT.md)** for the page template and writing rules.
 
+## Tool freeze and indexing (recovery plan)
+
+**No new tools until 2027-02-15.** `npm run build` (via `scripts/check-content.mjs`) fails if the registry gains a
+slug that isn't in `frozenToolSlugs` in `lib/registry.ts` before that date. Improve the pages that already have
+search demand instead. Plan, baseline and check dates: **[docs/recovery.md](docs/recovery.md)**.
+
+Only pages with Search Console demand are indexed. `lib/registry.ts` holds the lists:
+
+- `indexedTools` and `indexedStaticPaths`: `index, follow`, in `sitemap.xml`, submitted to IndexNow.
+- Every other tool page, `/how-it-works`, `/contact`, `/privacy`, `/terms` and all `/es` pages: live and working,
+  linked from the menus and footer, but `noindex, follow` and not in the sitemap.
+- `featuredTools` (Rearrange, Compress, Crop, Sign): linked above the fold on the homepage and from every indexed
+  tool page, with the "vs upload-based tools" table (`lib/comparison.ts`; re-check the sources before editing it).
+
+To bring a page back, move its slug into `indexedTools` (a few at a time, only when docs/recovery.md says so).
+
 ## Adding a tool
 
-1. Check the gate: it works on 10 real files, it has search demand, and it's a different job from every existing page.
+1. Check the freeze above, then the gate: it works on 10 real files, it has search demand, and it's a different job from every existing page.
 2. Add an entry to `lib/registry.ts`.
 3. Build `components/tools/<Name>Client.tsx` and add it to `components/tools/index.tsx`.
 4. Write `content/tools/<slug>.md` and run `npm run check:content`.

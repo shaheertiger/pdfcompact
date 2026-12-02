@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Lock, WifiOff, BadgeCheck, Gauge } from "lucide-react";
 import ToolIcon from "@/components/ToolIcon";
 import JsonLd from "@/components/JsonLd";
 import ToolFilter from "@/components/ToolFilter";
-import { registry, groups } from "@/lib/registry";
+import { registry, groups, featuredTools, indexedTools } from "@/lib/registry";
 import { siteUrl, siteName, siteAlternateNames, organizationJsonLd, organizationId } from "@/lib/site";
 
 const title = `PDF Compact — Compress PDF Free + ${registry.length} PDF Tools, No Upload`;
@@ -17,9 +16,10 @@ export const metadata: Metadata = {
 };
 
 const jobs: { job: string; slug: string }[] = [
-  { job: "Make a PDF small enough to email or upload", slug: "compress-pdf" },
-  { job: "Join several PDFs into one", slug: "merge-pdf" },
   { job: "Reorder, rearrange or swap PDF pages", slug: "organize-pdf" },
+  { job: "Make a PDF small enough to email or upload", slug: "compress-pdf" },
+  { job: "Trim the white margins off PDF pages", slug: "crop-pdf" },
+  { job: "Join several PDFs into one", slug: "merge-pdf" },
   { job: "Send only some pages of a PDF", slug: "extract-pdf-pages" },
   { job: "Make a scanned PDF searchable or copyable", slug: "ocr-pdf" },
   { job: "Scan paper documents with your phone", slug: "scan-to-pdf" },
@@ -84,13 +84,11 @@ export default function Home() {
       {
         "@type": "ItemList",
         name: "PDF tools",
-        numberOfItems: registry.length,
-        itemListElement: registry.map((t, i) => ({
+        numberOfItems: indexedTools.length,
+        itemListElement: indexedTools.map((slug, i) => ({
           "@type": "ListItem",
           position: i + 1,
-          name: t.name,
-          description: t.short,
-          url: `${siteUrl}/${t.slug}`,
+          url: `${siteUrl}/${slug}`,
         })),
       },
       {
@@ -109,45 +107,44 @@ export default function Home() {
       <JsonLd data={jsonLd} />
 
       <section className="bg-gradient-to-b from-red-50 to-white dark:from-red-950/20 dark:to-zinc-950">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 pt-6 pb-5 sm:pt-16 sm:pb-12 text-center">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 pt-5 pb-4 sm:pt-14 sm:pb-10 text-center">
           <h1 className="text-[1.6rem] leading-tight sm:text-5xl font-bold tracking-tight text-balance">
             PDFCompact — Compress PDF Free, Plus Merge, Convert and OCR
           </h1>
-          <p className="mt-3 sm:mt-4 text-sm sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto">
-            PDF Compact makes PDFs smaller, and {registry.length - 1} more tools handle the rest of the job, for
-            PDFs and images. Your files are processed on your own device, never uploaded. No sign-up, no watermark.
+          <p className="mt-2 sm:mt-4 text-sm sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto">
+            Free PDF tools that run on your own device: files are never uploaded, with no sign-up and no watermark.
           </p>
-          <ul className="mt-4 sm:mt-6 grid grid-cols-2 sm:flex sm:flex-wrap justify-center gap-x-3 gap-y-1.5 sm:gap-x-5 sm:gap-y-2 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 max-w-xs sm:max-w-none mx-auto text-left">
-            <li className="flex items-center gap-1.5"><Lock className="h-4 w-4 text-red-600" aria-hidden="true" /> Nothing uploaded</li>
-            <li className="flex items-center gap-1.5"><WifiOff className="h-4 w-4 text-red-600" aria-hidden="true" /> Works offline</li>
-            <li className="flex items-center gap-1.5"><BadgeCheck className="h-4 w-4 text-red-600" aria-hidden="true" /> No watermark</li>
-            <li className="flex items-center gap-1.5"><Gauge className="h-4 w-4 text-red-600" aria-hidden="true" /> No queue, no waiting</li>
+          {/* The 4 main tools, above the fold on a phone. */}
+          <ul className="mt-4 sm:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 text-left">
+            {featuredTools.map((slug) => {
+              const t = registry.find((x) => x.slug === slug)!;
+              return (
+                <li key={slug}>
+                  <Link href={`/${slug}`} className="hub-card">
+                    <ToolIcon name={t.icon} className="h-5 w-5 sm:h-6 sm:w-6 shrink-0 text-red-600" />
+                    <span className="font-semibold leading-snug">{t.name}</span>
+                    <span className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">{t.short}</span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>
 
       <section id="tools" aria-label="All PDF tools" className="mx-auto max-w-6xl px-4 sm:px-6 pb-6 w-full scroll-mt-20">
         <ToolFilter />
-        <div className="grid gap-8 sm:gap-10 mt-5 sm:mt-6">
+        <div className="grid gap-6 sm:gap-8 mt-5 sm:mt-6 sm:grid-cols-2 lg:grid-cols-3">
           {groups.map((g) => (
             <div key={g.id} id={g.id} className="scroll-mt-20" data-group>
-              <h2 className="text-lg sm:text-2xl font-bold">{g.name}</h2>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-0.5 mb-3 sm:mt-1 sm:mb-4">{g.blurb}</p>
-              <ul className="grid gap-2 sm:gap-3 grid-cols-2 lg:grid-cols-3">
+              <h2 className="text-lg sm:text-xl font-bold">{g.name}</h2>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-2">{g.blurb}</p>
+              <ul className="hub-list">
                 {registry
                   .filter((t) => t.group === g.id)
                   .map((t) => (
                     <li key={t.slug} data-tool={`${t.name} ${t.short}`.toLowerCase()}>
-                      <Link
-                        href={`/${t.slug}`}
-                        className="group flex flex-col sm:flex-row gap-1.5 sm:gap-3 h-full rounded-xl border border-black/10 dark:border-white/10 p-3 sm:p-4 hover:border-red-400 hover:shadow-md transition-all bg-white dark:bg-zinc-900"
-                      >
-                        <ToolIcon name={t.icon} className="h-5 w-5 sm:h-6 sm:w-6 shrink-0 text-red-600 sm:mt-0.5" />
-                        <span>
-                          <span className="block text-sm sm:text-base font-semibold leading-snug group-hover:text-red-600">{t.name}</span>
-                          <span className="block text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-0.5 line-clamp-2 sm:line-clamp-none">{t.short}</span>
-                        </span>
-                      </Link>
+                      <Link href={`/${t.slug}`}>{t.name}</Link> <span>{t.short}</span>
                     </li>
                   ))}
               </ul>
@@ -194,6 +191,23 @@ export default function Home() {
         </p>
 
         <h2 id="most-used">The most-used tools</h2>
+        <h3>Rearrange PDF Pages</h3>
+        <p>
+          Shows every page as a thumbnail: drag pages into a new order, swap or reverse them, rotate one
+          page, delete the ones you don&apos;t need, and save one PDF.{" "}
+          <Link href="/organize-pdf">Rearrange PDF pages</Link>.
+        </p>
+        <h3>Crop PDF</h3>
+        <p>
+          Drag a box or type margins in millimetres or inches, or let auto-detect find the content edges,
+          then crop all, odd, even or one page. Text stays sharp because nothing is re-rendered.{" "}
+          <Link href="/crop-pdf">Crop a PDF</Link>.
+        </p>
+        <h3>Sign PDF</h3>
+        <p>
+          Draw, type or upload your signature, drag it onto the line and add the date. It&apos;s a visual
+          signature, placed in your browser. <Link href="/sign-pdf">Sign a PDF</Link>.
+        </p>
         <h3>Compress PDF</h3>
         <p>
           Shrinks PDFs by re-compressing the photos and scans inside them. Pick one of three levels and
@@ -204,12 +218,6 @@ export default function Home() {
         <p>
           Joins two or more PDFs into one file in the order you choose, without touching the quality of
           any page. <Link href="/merge-pdf">Merge PDFs</Link>.
-        </p>
-        <h3>Rearrange PDF Pages</h3>
-        <p>
-          Shows every page as a thumbnail: drag pages into a new order, swap or reverse them, rotate one
-          page, delete the ones you don&apos;t need, and save one PDF.{" "}
-          <Link href="/organize-pdf">Rearrange PDF pages</Link>.
         </p>
         <h3>OCR PDF</h3>
         <p>

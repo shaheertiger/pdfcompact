@@ -1,20 +1,23 @@
 ---
 title: "Crop PDF Free — Trim Margins Visually or in mm, No Upload"
 description: "Crop PDF pages in your browser: drag a box, type margins in mm or inches, or auto-detect them. Apply to all, odd, even or one page. Nothing uploaded."
-h1: "Crop PDF — Trim the Margins Off Your Pages"
+h1: "Crop PDF Free (No Upload)"
 lead: "Drag the red box over the part you want to keep, or let auto-detect find the content edges."
-answer: "To crop a PDF, drop it in, drag the red box (or type margins in millimetres or inches), choose which pages to crop and press Crop PDF. Auto-detect finds the content edges for you. Cropping changes each page's visible area without re-rendering, so text stays sharp and searchable. The cut-off parts are hidden, not deleted. It runs in your browser."
+answerFirst: true
+answer: "Crop PDF pages free right here: drop the PDF, drag the red box or type margins in mm or inches (or press auto-detect), choose the pages and press Crop PDF. Text stays sharp because nothing is re-rendered. Your file never leaves your device, there's no sign-up and no file-size or daily cap, and it works offline once the page has loaded."
 keywords: ["crop pdf", "crop pdf pages", "trim pdf margins", "remove white margins from pdf", "crop pdf online free"]
-updated: 2026-11-12
+updated: 2026-12-02
 related: [split-pdf-in-half, rotate-pdf, compress-pdf, organize-pdf]
 faq:
+  - q: "How do I crop a PDF free without uploading it?"
+    a: "Use this page: the PDF is opened, cropped and saved by your own browser, so it's never uploaded. It's free with no account, watermark or daily cap, and it keeps working offline once the page has loaded."
   - q: "Does cropping a PDF delete the hidden content?"
     a: "No. Cropping sets the visible area (the CropBox), so the cut-off text and images are hidden but still inside the file. Anyone with a PDF editor can undo it, and search or copy can still find hidden text. To remove content for real, black it out or rasterise the page."
   - q: "Will cropping make my PDF smaller?"
     a: "No, the file stays about the same size because nothing is deleted. To make it smaller, run it through Compress PDF after cropping."
-  - q: "How does auto-detect margins work?"
-    a: "It renders each page at low resolution, finds where the content starts and ends against the paper colour, and sets the box so nothing on any checked page is cut. It looks at up to 40 pages spread through the file."
-  - q: "Can I crop only one page?"
+  - q: "How do I remove white margins from a PDF free?"
+    a: "Press auto-detect margins, check the box, and press Crop PDF. Auto-detect renders each page at low resolution, finds where the content starts and ends against the paper colour, and sets the box so nothing on any checked page is cut. It looks at up to 40 pages spread through the file."
+  - q: "Can I crop just one page of a PDF free?"
     a: "Yes. Go to that page with the arrows, set the box, and choose This page under Apply to. You can also crop only odd or only even pages, which helps with scanned books whose left and right pages have different margins."
   - q: "What does “Also shrink the page size” do?"
     a: "It sets the MediaBox as well as the CropBox, so printers, imposition software and editors treat the smaller area as the real page size. The hidden content still stays in the file either way."

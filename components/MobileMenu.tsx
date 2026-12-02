@@ -7,7 +7,7 @@ import { Menu, Search, X } from "lucide-react";
 import ToolIcon from "@/components/ToolIcon";
 import { registry, groups } from "@/lib/registry";
 
-const POPULAR = ["compress-pdf", "merge-pdf", "split-pdf", "pdf-to-word", "jpg-to-pdf", "ocr-pdf"];
+const POPULAR = ["organize-pdf", "compress-pdf", "crop-pdf", "sign-pdf", "merge-pdf", "pdf-to-text"];
 
 /**
  * Phone menu: a full-height sheet under the header. It closes when you pick a
